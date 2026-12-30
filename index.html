@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binge Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Binge<span>Planner</span></h1><nav aria-label="Main"><a href="#finder">Find a show</a></nav></header>
+<main>
+  <section id="finder" aria-labelledby="search-h">
+    <h2 id="search-h">Find your next binge</h2>
+    <p>Search a show, pick a season and plan your viewing time.</p>
+    <form id="search-form">
+      <label for="query">Show title</label>
+      <input id="query" type="search" required>
+      <button>Search</button>
+    </form>
+    <p id="status" role="status"></p>
+    <button id="retry" type="button" hidden>Retry</button>
+    <ul id="results"></ul>
+  </section>
+  <section id="details" aria-labelledby="show-title" hidden>
+    <div id="hero">
+      <img id="poster" alt="">
+      <div>
+        <h2 id="show-title"></h2>
+        <p id="meta"></p>
+        <p id="summary"></p>
+      </div>
+    </div>
+    <label for="season">Season</label>
+    <select id="season"></select>
+    <label for="hours">Hours you can watch per day</label>
+    <input id="hours" type="number" min="0.5" max="24" step="0.5" value="2">
+    <p id="plan" aria-live="polite"></p>
+    <h3 id="chart-h">Episodes per season</h3>
+    <canvas id="chart" width="600" height="240" role="img" aria-labelledby="chart-h" aria-describedby="chart-text"></canvas>
+    <p id="chart-text"></p>
+    <h3>Episodes</h3>
+    <ol id="episodes"></ol>
+  </section>
+</main>
+<footer>Data from <a href="https://www.tvmaze.com/">TVmaze</a> (CC BY-SA).</footer>
+<script src="app.js"></script>
+</body>
+</html>
